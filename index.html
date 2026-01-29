@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cathedral Coffee - Luxury Café</title>
+<style>
+  /* Reset and base */
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Georgia', serif;
+    background: #f9f4ec; /* warm cream */
+    color: #222;
+    line-height: 1.6;
+  }
+  a {
+    color: #bfa45a; /* subtle gold accent */
+    text-decoration: none;
+  }
+  a:hover, button:hover {
+    color: #8c7a33;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  /* Container max width and center */
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  main {
+    padding: 2rem 0 6rem;
+  }
+  /* --- Typography --- */
+  h1, h2, h3, h4 {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #0a2e1e; /* cathedral green - deep and serene */
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-size: 3rem;
+  }
+  h2 {
+    font-size: 2.25rem;
+  }
+  h3 {
+    font-size: 1.5rem;
+  }
+  p, li, label {
+    font-family: 'Georgia', serif;
+    font-weight: 400;
+    font-size: 1.125rem;
+    color: #222;
+  }
+  /* --- Buttons --- */
+  .btn-primary, .btn-secondary {
+    display: inline-block;
+    background: #bfa45a; /* subtle gold */
+    color: #0a2e1e;
+    font-weight: 700;
+    padding: 0.75rem 1.75rem;
+    margin: 0.4rem 0.25rem 0.4rem 0;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(191, 164, 90, 0.25);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 1.1rem;
+    text-align: center;
+    user-select: none;
+  }
+  .btn-primary:hover {
+    background: #8c7a33;
+    color: #f9f4ec;
+  }
+  .btn-secondary {
+    background: transparent;
+    border: 2px solid #bfa45a;
+    color: #0a2e1e;
+    box-shadow: none;
+  }
+  .btn-secondary:hover {
+    background: #bfa45a;
+    color: #0a2e1e;
+  }
+  /* --- Header / Hero --- */
+  header.hero {
+    position: relative;
+    color: #f9f4ec;
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 2rem 1rem;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  header.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 46, 30, 0.7); /* cathedral green with opacity overlay for text contrast */
+    z-index: 0;
+  }
+  header.hero > * {
+    position: relative; z-index: 1;
+  }
+  header.hero h1 {
+    font-size: 3.75rem;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.08em;
+  }
+  header.hero p.subheading {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    max-width: 650px;
+    color: #e9dbc1; /* warm cream */
+  }
+  header.hero .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  /* --- Sections --- */
+  section {
+    margin-bottom: 5rem;
+  }
+  section.about p {
+    max-width: 720px;
+    margin: 0 auto;
+    font-style: italic;
+    color: #4b4b4b;
+  }
+  /* --- Menu Layout --- */
+  section.menu {
+    background: #0a2e1e; /* cathedral green */
+    color: #f9f4ec;
+    padding: 3rem 1rem;
+    border-radius: 12px;
+  }
+  .menu-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .menu-category {
+    border-left: 4px solid #bfa45a;
+    padding-left: 1rem;
+  }
+  .menu-category h3 {
+    margin-top: 0;
+    color: #bfa45a;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #bfa45a;
+    padding-bottom: 0.25rem;
+  }
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    font-weight: 400;
+    padding: 0.1rem 0 0.1rem 0;
+  }
+  .menu-item span.price {
+    font-weight: 600;
+  }
+  /* --- Interior & Experience --- */
+  .interior-section {
+    position: relative;
+    max-width: 1080px;
+    margin: 0 auto 4rem;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(10, 46, 30, 0.3);
+  }
+  .interior-text {
+    padding: 2rem 1.25rem;
+    background-color: #f9f4ec;
+    color: #0a2e1e;
+    text-align: center;
+  }
+  /* --- Reviews --- */
+  section.reviews {
+    background: #222222cc;
+    color: #f9f4ec;
+    padding: 2rem 1rem;
+    text-align: center;
+    border-radius: 12px;
+    max-width: 580px;
+    margin: 0 auto 4rem;
+  }
+  .rating-stars {
+    font-size: 2.5rem;
+    color: #bfa45a;
+    margin-bottom: 0.5rem;
+  }
+  /* --- Reservation Form --- */
+  section.reserve {
+    max-width: 480px;
+    margin: 0 auto 4rem;
+    background: #f9f4ec;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(10, 46, 30, 0.15);
+  }
+  section.reserve h2 {
+    color: #0a2e1e;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  form {
+    display: grid;
+    gap: 1.2rem;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: #0a2e1e;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    border: 1.5px solid #bfa45a;
+    font-size: 1.05rem;
+    font-family: 'Georgia', serif;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #8c7a33;
+    box-shadow: 0 0 6px 2px rgba(139, 122, 51, 0.4);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+  button[type="submit"] {
+    background: #bfa45a;
+    color: #0a2e1e;
+    font-weight: 700;
+    font-size: 1.25rem;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(191, 164, 90, 0.35);
+    transition: background-color 0.3s ease;
+  }
+  button[type="submit"]:hover {
+    background: #8c7a33;
+    color: #f9f4ec;
+  }
+  .form-success {
+    margin-top: 1rem;
+    background: #d9f7d9;
+    border: 1px solid #60a060;
+    padding: 1rem;
+    color: #2d5d2d;
+    font-weight: 600;
+    border-radius: 6px;
+    text-align: center;
+  }
+  /* --- Contact & Location --- */
+  section.contact {
+    max-width: 1080px;
+    margin: 0 auto 4rem;
+    padding: 0 1.25rem;
+    text-align: center;
+    color: #0a2e1e;
+  }
+  .contact-info {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+  .contact-info a {
+    font-weight: 700;
+    color: #bfa45a;
+  }
+  /* Responsive */
+  @media (max-width: 600px) {
+    h1 {
+      font-size: 2.5rem;
+    }
+    h2 {
+      font-size: 1.75rem;
+    }
+    header.hero .btn-group {
+      flex-direction: column;
+    }
+    .menu-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');">
+  <div class="container">
+    <h1>A Sacred Space for Exceptional Coffee.</h1>
+    <p class="subheading">Experience meticulously handcrafted coffee in a calm, elegant atmosphere where community and quality converge.</p>
+    <div class="btn-group">
+      <a href="tel:+14784761962" class="btn-primary" aria-label="Call Cathedral Coffee">☎️ Call Now</a>
+      <button class="btn-primary" type="button" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})" aria-label="View Menu">📋 View Menu</button>
+      <button class="btn-primary" type="button" onclick="document.getElementById('reserve-form').scrollIntoView({behavior:'smooth'})" aria-label="Reserve Table">🍽️ Reserve Table</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="about container" aria-labelledby="about-title">
+    <h2 id="about-title">About Cathedral Coffee</h2>
+    <p>At Cathedral Coffee, every cup is a handcrafted masterpiece. Nestled inside Northway Church in Macon, GA, we offer a peaceful sanctuary where you can savor premium coffee and feel part of an inviting American café culture. Our focus is quality, calm, and community — the perfect place to pause and elevate your day.</p>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="menu-title">
+    <div class="container">
+      <h2 id="menu-title" style="text-align:center; margin-bottom: 2rem;">Menu</h2>
+      <div class="menu-columns" role="list">
+        <div class="menu-category" role="listitem">
+          <h3>Non-Coffee Drinks</h3>
+          <div class="menu-item"><span>Hot Chocolate</span><span class="price">$3.90 / $3.95</span></div>
+          <div class="menu-item"><span>Chai Latte</span><span class="price">$4.75 / $5.25</span></div>
+          <div class="menu-item"><span>Tea (Hot/Iced)</span><span class="price">$2.75 / $3.25</span></div>
+          <div class="menu-item"><span>Apple Cider</span><span class="price">$3.00 / $3.50</span></div>
+          <div class="menu-item"><span>Juice Box</span><span class="price">$1.25</span></div>
+          <div class="menu-item"><span>Bottled Drink<br><small>Cola, Diet Cola, Coke Zero, Sprite, Water</small></span><span class="price">$2.50</span></div>
+        </div>
+
+        <div class="menu-category" role="listitem">
+          <h3>Sweets and Snacks</h3>
+          <div class="menu-item"><span>Cookies</span><span class="price">$2.75</span></div>
+          <div class="menu-item"><span>Muffins & Scones</span><span class="price">$2.95</span></div>
+          <div class="menu-item"><span>Plain Bagel</span><span class="price">$2.95</span></div>
+          <div class="menu-item"><span>Chips<br><small>BBQ, Jalapeño, Salt & Vinegar, Sea Salt</small></span><span class="price">$2.25</span></div>
+          <div class="menu-item"><span>Soup</span><span class="price">$5.25 / $6.25 (Small / Large)</span></div>
+        </div>
+
+        <div class="menu-category" role="listitem">
+          <h3>Breakfast Sandwiches</h3>
+          <p style="font-size: 0.9rem; font-style: italic; margin-bottom: 1rem;">Served on biscuit, English muffin, toast, or bagel (+$0.60)</p>
+          <div class="menu-item"><span>Sausage, Egg, & Cheese</span><span class="price">$4.50</span></div>
+          <div class="menu-item"><span>Bacon, Egg, & Cheese</span><span class="price">$4.50</span></div>
+          <div class="menu-item"><span>Egg & Cheese</span><span class="price">$3.95</span></div>
+          <div class="menu-item"><span>The “Jim”<br><small>Sausage, Bacon, Egg, & Provolone Cheese on Sourdough Bread</small></span><span class="price">$5.00</span></div>
+        </div>
+
+        <div class="menu-category" role="listitem">
+          <h3>Lunch Specials</h3>
+          <p style="font-size: 0.9rem; font-style: italic; margin-bottom: 1rem;">
+            Served on white, wheat, or sourdough bread with mayonnaise, mustard, lettuce & tomato.<br />
+            Combo includes chips or cookie & medium drink.
+          </p>
+          <div class="menu-item"><span>Grilled Cheese</span><span class="price">$4.75 / $8.75</span></div>
+          <div class="menu-item"><span>B.L.T.</span><span class="price">$5.30 / $9.50</span></div>
+          <div class="menu-item"><span>Turkey & Provolone</span><span class="price">$5.95 / $9.95</span></div>
+          <div class="menu-item"><span>Chicken Salad</span><span class="price">$5.95 / $9.95</span></div>
+          <div class="menu-item"><span>Pimento Cheese & Bacon</span><span class="price">$6.25 / $10.25</span></div>
+          <p style="font-size: 0.85rem; color: #d9d4b3;">Biscuits, small soup, or specialty drink available for an additional charge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="interior-section" aria-labelledby="interior-title">
+    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Premium coffee shop interior with warm natural lighting and elegant decor" />
+    <div class="interior-text" id="interior-title">
+      <h2>Interior & Experience</h2>
+      <p>Step inside Cathedral Coffee and be embraced by an atmosphere of quiet sophistication. Our interior reflects a warm, inviting space with natural light, refined finishes, and thoughtful comfort — the perfect environment to enjoy your premium coffee experience, made just for you.</p>
+    </div>
+  </section>
+
+  <section class="reviews" aria-label="Customer Reviews">
+    <div class="container">
+      <div class="rating-stars" aria-hidden="true">★★★★☆</div>
+      <h3>4.8 ★★★★★</h3>
+      <p>466 happy customers have shared their love for Cathedral Coffee.</p>
+    </div>
+  </section>
+
+  <section id="reserve-form" class="reserve" aria-labelledby="reserve-title" role="form">
+    <h2 id="reserve-title">Reserve Your Table</h2>
+    <form id="reservation" action="https://formsubmit.co/khanata79@gmail.com" method="POST" novalidate>
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <label for="name">Name<span aria-hidden="true">*</span></label>
+      <input id="name" name="Name" type="text" required autocomplete="name" />
+
+      <label for="email">Email<span aria-hidden="true">*</span></label>
+      <input id="email" name="Email" type="email" required autocomplete="email" />
+
+      <label for="phone">Phone<span aria-hidden="true">*</span></label>
+      <input id="phone" name="Phone" type="tel" required pattern="^\+?[\d\s\-()]{7,}$" autocomplete="tel" placeholder="+1 478-476-1962" />
+
+      <label for="guests">Number of Guests<span aria-hidden="true">*</span></label>
+      <select id="guests" name="Number of Guests" required>
+        <option value="" disabled selected>Select</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+        <option>6</option>
+        <option>7+</option>
+      </select>
+
+      <label for="date">Date<span aria-hidden="true">*</span></label>
+      <input id="date" name="Date" type="date" required min="" />
+
+      <label for="time">Time<span aria-hidden="true">*</span></label>
+      <input id="time" name="Time" type="time" required min="07:00" max="19:00" step="900" />
+
+      <label for="message">Message (optional)</label>
+      <textarea id="message" name="Message" placeholder="Any special requests..."></textarea>
+
+      <button type="submit" aria-label="Submit reservation form">Reserve Table</button>
+      <div class="form-success" role="alert" aria-live="polite" style="display:none;"></div>
+    </form>
+  </section>
+
+  <section class="contact container" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact & Location</h2>
+    <p class="contact-info"><strong>Address:</strong> 5915 Zebulon Rd, Macon, GA 31210, United States (Inside Northway Church)</p>
+    <p class="contact-info"><strong>Phone:</strong> <a href="tel:+14784761962">+1 478-476-1962</a></p>
+    <div aria-label="Google Map of Cathedral Coffee location">
+      <iframe
+        src="https://maps.google.com/maps?q=5915%20Zebulon%20Rd,%20Macon,%20GA%2031210&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        width="100%" height="360" style="border:0; border-radius:12px;"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Map showing location of Cathedral Coffee">
+      </iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Set min date for reservation as today
+  const dateInput = document.getElementById('date');
+  if(dateInput){
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+  }
+  // Form success message handling
+  const form = document.getElementById('reservation');
+  const successDiv = form.querySelector('.form-success');
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+
+    if(!form.checkValidity()){
+      form.reportValidity();
+      return;
+    }
+    // Send form via fetch to FormSubmit.co
+    const data = new FormData(form);
+    fetch(form.action, {
+      method: form.method,
+      headers: {
+        'Accept': 'application/json'
+      },
+      body: data
+    }).then(response => {
+      if(response.ok){
+        successDiv.style.display = 'block';
+        successDiv.textContent = "Thank you for your reservation request. We will get back to you shortly.";
+        form.reset();
+      } else {
+        successDiv.style.display = 'block';
+        successDiv.style.backgroundColor = '#f8d7da';
+        successDiv.style.borderColor = '#a94442';
+        successDiv.style.color = '#721c24';
+        successDiv.textContent = "Oops, there was a problem submitting your reservation. Please try again later.";
+      }
+    }).catch(() => {
+      successDiv.style.display = 'block';
+      successDiv.style.backgroundColor = '#f8d7da';
+      successDiv.style.borderColor = '#a94442';
+      successDiv.style.color = '#721c24';
+      successDiv.textContent = "Network error. Please check your internet connection and try again.";
+    });
+  });
+</script>
+
+</body>
+</html>
